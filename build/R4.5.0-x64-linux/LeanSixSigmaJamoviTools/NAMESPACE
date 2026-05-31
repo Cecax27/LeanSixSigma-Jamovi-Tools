@@ -1,0 +1,7 @@
+import(jmvcore)
+
+export(dpmoClass)
+export(dpmoOptions)
+
+export(processcapabilityClass)
+export(processcapabilityOptions)

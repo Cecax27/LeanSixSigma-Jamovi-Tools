@@ -1,0 +1,60 @@
+---
+name: processcapability
+title: Process Capability
+menuGroup: LeanSixSigma
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >
+        Computes process capability indices Cp, Cpk, Pp, and Ppk given a
+        continuous measurement variable and specification limits.
+
+options:
+    - name: data
+      type: Data
+
+    - name: var
+      title: Measurement variable
+      type: Variable
+      suggested:
+          - continuous
+      permitted:
+          - numeric
+
+    - name: lsl
+      title: Lower Spec Limit (LSL)
+      type: Number
+      default: 0
+
+    - name: usl
+      title: Upper Spec Limit (USL)
+      type: Number
+      default: 1
+
+    - name: sigmaMethod
+      title: σ_within estimation
+      type: List
+      options:
+          - name: movingRange
+            title: Average Moving Range (MR̄ / d₂)
+          - name: pooled
+            title: Pooled within-subgroup SD
+      default: movingRange
+
+    - name: subgroupVar
+      title: Subgroup / batch variable
+      type: Variable
+      suggested:
+          - nominal
+          - ordinal
+      permitted:
+          - factor
+          - numeric
+          - id
+      default: ~
+
+    - name: showPlot
+      title: Show capability plot
+      type: Bool
+      default: true

@@ -1,0 +1,54 @@
+---
+name: processcapability
+title: Process Capability
+jrs: '1.1'
+refs: ''
+
+items:
+    - name: summary
+      title: Process Capability Indices
+      type: Table
+      rows: 1
+      columns:
+          - name: mean
+            title: 'x̄'
+            type: number
+            format: zto,pvalue
+
+          - name: sigma_within
+            title: 'σ_within'
+            type: number
+            format: zto,pvalue
+
+          - name: sigma_overall
+            title: 'σ_overall'
+            type: number
+            format: zto,pvalue
+
+          - name: cp
+            title: Cp
+            type: number
+            format: zto,pvalue
+
+          - name: cpk
+            title: Cpk
+            type: number
+            format: zto,pvalue
+
+          - name: pp
+            title: Pp
+            type: number
+            format: zto,pvalue
+
+          - name: ppk
+            title: Ppk
+            type: number
+            format: zto,pvalue
+
+    - name: plot
+      title: Capability Plot
+      type: Image
+      width: 500
+      height: 350
+      renderFun: .plot
+      visible: (showPlot)

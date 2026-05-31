@@ -1,0 +1,42 @@
+---
+name: dpmo
+title: DPMO & Sigma Level
+jrs: '1.1'
+refs: ''
+
+items:
+    - name: summary
+      title: DPMO & Sigma Level
+      type: Table
+      rows: 1
+      columns:
+          - name: defects
+            title: Defects
+            type: integer
+
+          - name: units
+            title: Units
+            type: integer
+
+          - name: opportunities
+            title: Opportunities / Unit
+            type: integer
+
+          - name: total_opportunities
+            title: Total Opportunities
+            type: integer
+
+          - name: dpmo
+            title: DPMO
+            type: number
+            format: zto
+
+          - name: yield
+            title: Yield (%)
+            type: number
+            format: zto
+
+          - name: sigma_level
+            title: Sigma Level
+            type: number
+            format: zto

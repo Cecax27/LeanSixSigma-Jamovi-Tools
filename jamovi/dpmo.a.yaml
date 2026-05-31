@@ -1,0 +1,38 @@
+---
+name: dpmo
+title: DPMO & Sigma Level
+menuGroup: LeanSixSigma
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >
+        Computes Defects Per Million Opportunities (DPMO), process yield,
+        and the equivalent Sigma Level.
+
+options:
+    - name: data
+      type: Data
+
+    - name: defects
+      title: Number of defects
+      type: Integer
+      default: 0
+      min: 0
+
+    - name: units
+      title: Number of units
+      type: Integer
+      default: 1
+      min: 1
+
+    - name: opportunities
+      title: Opportunities per unit
+      type: Integer
+      default: 1
+      min: 1
+
+    - name: shift
+      title: Apply 1.5σ shift (industry convention)
+      type: Bool
+      default: true
