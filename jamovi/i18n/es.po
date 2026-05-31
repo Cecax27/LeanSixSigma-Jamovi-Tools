@@ -1,0 +1,386 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2021-07-26 12:08:06+01000\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+"Language: es\n"
+
+#: R/processcapability.b.R
+msgid "(individual measurements, n=1)"
+msgstr "(mediciones individuales, n=1)"
+
+#: andersondarling/results/results.columns.title
+msgid "A²"
+msgstr "A²"
+
+#: andersondarling/results/results.columns.title
+msgid "A²*"
+msgstr "A²*"
+
+#: dpmo/results/varSummary.columns.title
+msgid "Above USL (%)"
+msgstr "Por encima del LSS (%)"
+
+#: package/analyses/andersondarling.title
+#: package/analyses/andersondarling.menuTitle
+#: andersondarling/options.title
+#: andersondarling/ui.title
+#: andersondarling/results.title
+msgid "Anderson-Darling Normality Test"
+msgstr "Prueba de Normalidad de Anderson-Darling"
+
+#: R/andersondarling.b.R
+msgid "Anderson-Darling requires at least 7 observations"
+msgstr "Anderson-Darling requiere al menos 7 observaciones"
+
+#: andersondarling/results/results.title
+msgid "Anderson-Darling Test"
+msgstr "Prueba de Anderson-Darling"
+
+#: dpmo/options/shift.title
+msgid "Apply 1.5σ shift (industry convention)"
+msgstr "Aplicar desplazamiento de 1.5σ (convención industrial)"
+
+#: R/dpmo.b.R
+msgid "At least 2 non-missing observations are required"
+msgstr "Se requieren al menos 2 observaciones no faltantes"
+
+#: R/dpmo.b.R
+msgid "At least one specification limit (LSL or USL) must be provided"
+msgstr "Se debe proporcionar al menos un límite de especificación (LIE o LSE)"
+
+#: processcapability/options/sigmaMethod/movingRange.title
+msgid "Average Moving Range / Range (R̄ / d₂)"
+msgstr "Rango Móvil Promedio / Rango (R̄ / d₂)"
+
+#: dpmo/results/varSummary.columns.title
+msgid "Below LSL (%)"
+msgstr "Por debajo del LIE (%)"
+
+#: processcapability/results/plot.title
+msgid "Capability Plot"
+msgstr "Gráfico de Capacidad"
+
+#: package/analyses/dpmo.description
+#: dpmo/options.description.main
+msgid ""
+"Computes Defects Per Million Opportunities (DPMO), process yield, and the "
+"equivalent Sigma Level from either manual defect counts or a continuous "
+"variable with specification limits."
+msgstr ""
+"Calcula los Defectos Por Millón de Oportunidades (DPMO), el rendimiento del "
+"proceso y el Nivel Sigma equivalente a partir de conteos manuales de defectos "
+"o de una variable continua con límites de especificación."
+
+#: package/analyses/processcapability.description
+#: processcapability/options.description.main
+msgid ""
+"Computes process capability indices Cp, Cpk, Pp, and Ppk given a continuous "
+"measurement variable and specification limits."
+msgstr ""
+"Calcula los índices de capacidad de proceso Cp, Cpk, Pp y Ppk a partir de "
+"una variable de medición continua y límites de especificación."
+
+#: processcapability/results/summary.columns.title
+msgid "Cp"
+msgstr "Cp"
+
+#: processcapability/results/summary.columns.title
+msgid "Cpk"
+msgstr "Cpk"
+
+#: dpmo/results/summary.columns.title
+msgid "Defects"
+msgstr "Defectos"
+
+#: R/dpmo.b.R
+msgid "Defects cannot exceed total opportunities"
+msgstr "Los defectos no pueden exceder el total de oportunidades"
+
+#: R/processcapability.b.R
+msgid "Density"
+msgstr "Densidad"
+
+#: dpmo/results/summary.columns.title
+#: dpmo/results/varSummary.columns.title
+msgid "DPMO"
+msgstr "DPMO"
+
+#: package/analyses/dpmo.title
+#: package/analyses/dpmo.menuTitle
+#: dpmo/options.title
+#: dpmo/ui.title
+#: dpmo/results.title
+#: dpmo/results/summary.title
+msgid "DPMO & Sigma Level"
+msgstr "DPMO y Nivel Sigma"
+
+#: dpmo/results/varSummary.title
+msgid "DPMO & Sigma Level (Variable Data)"
+msgstr "DPMO y Nivel Sigma (Datos Variables)"
+
+#: R/dpmo.b.R
+msgid "DPMO estimated parametrically using"
+msgstr "DPMO estimado paramétricamente usando"
+
+#: R/dpmo.b.R
+msgid "Estimated σ is zero or negative — check your data"
+msgstr "El σ estimado es cero o negativo — verifique sus datos"
+
+#: dpmo/options/inputMode.title
+msgid "Input method"
+msgstr "Método de entrada"
+
+#: package.description
+msgid "Lean Six Sigma capability metrics for jamovi"
+msgstr "Métricas de capacidad Lean Seis Sigma para jamovi"
+
+#: package.title
+msgid "Lean Six Sigma Tools"
+msgstr "Herramientas Lean Seis Sigma"
+
+#: package/analyses/dpmo.menuGroup
+#: package/analyses/processcapability.menuGroup
+#: package/analyses/andersondarling.menuGroup
+#: andersondarling/options.menuGroup
+#: dpmo/options.menuGroup
+#: processcapability/options.menuGroup
+msgid "LeanSixSigma"
+msgstr "LeanSixSigma"
+
+#: processcapability/options/lsl.title
+msgid "Lower Spec Limit (LSL)"
+msgstr "Límite Inferior de Especificación (LIE)"
+
+#: dpmo/options/lsl.title
+msgid "Lower Specification Limit (LSL)"
+msgstr "Límite Inferior de Especificación (LIE)"
+
+#: dpmo/results/varSummary.columns.title
+msgid "LSL"
+msgstr "LIE"
+
+#: R/dpmo.b.R
+msgid "LSL must be less than USL"
+msgstr "El LIE debe ser menor que el LSE"
+
+#: dpmo/options/inputMode/manual.title
+msgid "Manual counts (defects / units / opportunities)"
+msgstr "Conteos manuales (defectos / unidades / oportunidades)"
+
+#: dpmo/results/varSummary.columns.title
+msgid "Mean"
+msgstr "Media"
+
+#: dpmo/options/variable.title
+#: dpmo/ui[4][0].label
+#: processcapability/options/var.title
+#: processcapability/ui[0][0].label
+msgid "Measurement variable"
+msgstr "Variable de medición"
+
+#: R/processcapability.b.R
+msgid "Need at least 2 non-missing observations"
+msgstr "Se necesitan al menos 2 observaciones no faltantes"
+
+#: R/andersondarling.b.R
+msgid "Normal Probability Plot"
+msgstr "Gráfico de Probabilidad Normal"
+
+#: andersondarling/results/plots.title
+msgid "Normal Probability Plots"
+msgstr "Gráficos de Probabilidad Normal"
+
+#: R/processcapability.b.R
+msgid "Not enough observations for the specified subgroup size"
+msgstr "No hay suficientes observaciones para el tamaño de subgrupo especificado"
+
+#: dpmo/options/defects.title
+msgid "Number of defects"
+msgstr "Número de defectos"
+
+#: dpmo/options/units.title
+msgid "Number of units"
+msgstr "Número de unidades"
+
+#: dpmo/results/summary.columns.title
+msgid "Opportunities / Unit"
+msgstr "Oportunidades / Unidad"
+
+#: dpmo/options/opportunities.title
+msgid "Opportunities per unit"
+msgstr "Oportunidades por unidad"
+
+#: dpmo/options/sigmaType/overall.title
+msgid "Overall σ (long-term, Pp-based)"
+msgstr "σ global (largo plazo, basado en Pp)"
+
+#: R/dpmo.b.R
+msgid "overall σ (sd)"
+msgstr "σ global (desviación estándar)"
+
+#: andersondarling/results/results.columns.title
+msgid "p-value"
+msgstr "valor p"
+
+#: processcapability/options/sigmaMethod/pooled.title
+msgid "Pooled within-subgroup SD"
+msgstr "DE combinada dentro del subgrupo"
+
+#: processcapability/results/summary.columns.title
+msgid "Pp"
+msgstr "Pp"
+
+#: processcapability/results/summary.columns.title
+msgid "Ppk"
+msgstr "Ppk"
+
+#: R/processcapability.b.R
+#: package/analyses/processcapability.title
+#: package/analyses/processcapability.menuTitle
+#: processcapability/options.title
+#: processcapability/ui.title
+#: processcapability/results.title
+msgid "Process Capability"
+msgstr "Capacidad de Proceso"
+
+#: processcapability/results/summary.title
+msgid "Process Capability Indices"
+msgstr "Índices de Capacidad de Proceso"
+
+#: R/andersondarling.b.R
+msgid "Sample quantiles"
+msgstr "Cuantiles muestrales"
+
+#: processcapability/options/showPlot.title
+msgid "Show capability plot"
+msgstr "Mostrar gráfico de capacidad"
+
+#: andersondarling/options/showPlot.title
+msgid "Show normal probability plot"
+msgstr "Mostrar gráfico de probabilidad normal"
+
+#: dpmo/results/summary.columns.title
+#: dpmo/results/varSummary.columns.title
+msgid "Sigma Level"
+msgstr "Nivel Sigma"
+
+#: R/dpmo.b.R
+msgid "Sigma level includes the 1.5σ industry shift"
+msgstr "El nivel sigma incluye el desplazamiento industrial de 1.5σ"
+
+#: processcapability/options/subgroupVar.title
+#: processcapability/ui[5][0].label
+msgid "Subgroup / batch variable"
+msgstr "Variable de subgrupo / lote"
+
+#: processcapability/options/subgroupSize.title
+msgid "Subgroup size (n)"
+msgstr "Tamaño de subgrupo (n)"
+
+#: R/processcapability.b.R
+msgid "subgroup size n"
+msgstr "tamaño de subgrupo n"
+
+#: package/analyses/andersondarling.description
+#: andersondarling/options.description.main
+msgid ""
+"Tests whether a continuous variable follows a normal distribution using the "
+"Anderson-Darling statistic. Includes a normal probability (Q-Q) plot with "
+"confidence bands."
+msgstr ""
+"Comprueba si una variable continua sigue una distribución normal utilizando "
+"el estadístico de Anderson-Darling. Incluye un gráfico de probabilidad normal "
+"(Q-Q) con bandas de confianza."
+
+#: R/andersondarling.b.R
+msgid "Theoretical quantiles"
+msgstr "Cuantiles teóricos"
+
+#: dpmo/results/summary.columns.title
+msgid "Total Opportunities"
+msgstr "Oportunidades Totales"
+
+#: dpmo/results/summary.columns.title
+msgid "Units"
+msgstr "Unidades"
+
+#: R/dpmo.b.R
+msgid "Units × Opportunities must be greater than zero"
+msgstr "Unidades × Oportunidades debe ser mayor que cero"
+
+#: processcapability/options/usl.title
+msgid "Upper Spec Limit (USL)"
+msgstr "Límite Superior de Especificación (LSE)"
+
+#: dpmo/options/usl.title
+msgid "Upper Specification Limit (USL)"
+msgstr "Límite Superior de Especificación (LSE)"
+
+#: dpmo/results/varSummary.columns.title
+msgid "USL"
+msgstr "LSE"
+
+#: R/processcapability.b.R
+msgid "USL must be greater than LSL"
+msgstr "El LSE debe ser mayor que el LIE"
+
+#: andersondarling/results/results.columns.title
+msgid "Variable"
+msgstr "Variable"
+
+#: dpmo/options/inputMode/variable.title
+msgid "Variable data with specification limits"
+msgstr "Datos variables con límites de especificación"
+
+#: andersondarling/options/vars.title
+#: andersondarling/ui[0][0].label
+msgid "Variables"
+msgstr "Variables"
+
+#: R/dpmo.b.R
+msgid "within-subgroup σ (moving range)"
+msgstr "σ dentro del subgrupo (rango móvil)"
+
+#: dpmo/options/sigmaType/within.title
+msgid "Within-subgroup σ (short-term, Cp-based)"
+msgstr "σ dentro del subgrupo (corto plazo, basado en Cp)"
+
+#: processcapability/results/summary.columns.title
+msgid "x̄"
+msgstr "x̄"
+
+#: dpmo/results/summary.columns.title
+#: dpmo/results/varSummary.columns.title
+msgid "Yield (%)"
+msgstr "Rendimiento (%)"
+
+#: dpmo/options/sigmaType.title
+msgid "σ estimate"
+msgstr "Estimación de σ"
+
+#: processcapability/results/summary.columns.title
+msgid "σ_overall"
+msgstr "σ_global"
+
+#: processcapability/results/summary.columns.title
+msgid "σ_within"
+msgstr "σ_interno"
+
+#: processcapability/options/sigmaMethod.title
+msgid "σ_within estimation"
+msgstr "Estimación de σ_interno"
+
+#: R/processcapability.b.R
+msgid "σ_within via average moving range (MR̅/d₂)"
+msgstr "σ_interno mediante rango móvil promedio (MR̅/d₂)"
+
+#: R/processcapability.b.R
+msgid "σ_within via average range (R̅/d₂)"
+msgstr "σ_interno mediante rango promedio (R̅/d₂)"
+
+#: R/processcapability.b.R
+msgid "σ_within via pooled within-subgroup standard deviation"
+msgstr "σ_interno mediante desviación estándar combinada dentro del subgrupo"

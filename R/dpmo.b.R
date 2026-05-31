@@ -52,7 +52,7 @@ dpmoClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
 
             if (shift)
                 table$addFootnote(rowNo = 1, col = "sigma_level",
-                    note = "Sigma level includes the 1.5\u03c3 industry shift")
+                    note = .("Sigma level includes the 1.5\u03c3 industry shift"))
         },
 
         # ── Variable data mode ──────────────────────────────────────────────
@@ -110,14 +110,14 @@ dpmoClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                 sigma_level  = sigma_level
             ))
 
-            sigma_label <- if (sigmaType == "overall") "overall \u03c3 (sd)" else "within-subgroup \u03c3 (moving range)"
+            sigma_label <- if (sigmaType == "overall") .("overall \u03c3 (sd)") else .("within-subgroup \u03c3 (moving range)")
             tbl$addFootnote(rowNo = 1, col = "sigma",
-                note = paste0("DPMO estimated parametrically using ", sigma_label,
+                note = paste0(.("DPMO estimated parametrically using"), " ", sigma_label,
                               "; \u03bc = ", round(mu, 4), ", \u03c3 = ", round(sigma, 4)))
 
             if (shift)
                 tbl$addFootnote(rowNo = 1, col = "sigma_level",
-                    note = "Sigma level includes the 1.5\u03c3 industry shift")
+                    note = .("Sigma level includes the 1.5\u03c3 industry shift"))
         },
 
         # ── Helpers ─────────────────────────────────────────────────────────

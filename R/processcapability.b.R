@@ -60,16 +60,20 @@ processcapabilityClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6C
             subgroupSize <- self$options$subgroupSize
             if (method == "movingRange") {
                 if (subgroupSize <= 1) {
-                    fn <- paste0("σ_within via average moving range (MR\u0305/d\u2082), ",
-                                 "d\u2082 = ", round(private$.d2(2), 3),
-                                 " (individual measurements, n=1)")
+                    fn <- paste0(
+                        .("σ_within via average moving range (MR\u0305/d\u2082)"),
+                        ", d\u2082 = ", round(private$.d2(2), 3), " ",
+                        .("(individual measurements, n=1)")
+                    )
                 } else {
-                    fn <- paste0("σ_within via average range (R\u0305/d\u2082), ",
-                                 "subgroup size n = ", subgroupSize,
-                                 ", d\u2082 = ", round(private$.d2(subgroupSize), 3))
+                    fn <- paste0(
+                        .("σ_within via average range (R\u0305/d\u2082)"),
+                        ", ", .("subgroup size n"), " = ", subgroupSize,
+                        ", d\u2082 = ", round(private$.d2(subgroupSize), 3)
+                    )
                 }
             } else {
-                fn <- "σ_within via pooled within-subgroup standard deviation"
+                fn <- .("σ_within via pooled within-subgroup standard deviation")
             }
             table$addFootnote(rowNo = 1, col = "sigma_within", note = fn)
 
@@ -204,9 +208,9 @@ processcapabilityClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6C
                                   vjust = 1.5, hjust = 1.1,
                                   colour = "#E15759", size = 3.5) +
                 ggplot2::labs(
-                    title = "Process Capability",
+                    title = .("Process Capability"),
                     x     = self$options$var,
-                    y     = "Density"
+                    y     = .("Density")
                 ) +
                 ggplot2::theme_bw(base_size = 12)
 

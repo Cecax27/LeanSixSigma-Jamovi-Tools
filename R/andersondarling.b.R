@@ -28,7 +28,7 @@ andersondarlingClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
                         p         = NaN
                     ))
                     table$addFootnote(rowKey = varName, col = "n",
-                        message = "Anderson-Darling requires at least 7 observations")
+                        message = .("Anderson-Darling requires at least 7 observations"))
                     next
                 }
 
@@ -135,10 +135,10 @@ andersondarlingClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
                     colour = "#333333", size = 1.8, alpha = 0.8
                 ) +
                 ggplot2::labs(
-                    title    = paste("Normal Probability Plot \u2014", varName),
+                    title    = paste(.("Normal Probability Plot"), "\u2014", varName),
                     subtitle = subtitle,
-                    x        = "Theoretical quantiles",
-                    y        = "Sample quantiles"
+                    x        = .("Theoretical quantiles"),
+                    y        = .("Sample quantiles")
                 ) +
                 ggplot2::theme_bw(base_size = 12) +
                 ggplot2::theme(plot.subtitle = ggplot2::element_text(size = 10))

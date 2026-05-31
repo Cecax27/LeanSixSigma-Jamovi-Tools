@@ -1,0 +1,261 @@
+{
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es",
+                "plural_forms": "nplurals=2; plural=(n!=1);"
+            },
+            "(individual measurements, n=1)": [
+                "(mediciones individuales, n=1)"
+            ],
+            "A²": [
+                "A²"
+            ],
+            "A²*": [
+                "A²*"
+            ],
+            "Above USL (%)": [
+                "Por encima del LSS (%)"
+            ],
+            "Anderson-Darling Normality Test": [
+                "Prueba de Normalidad de Anderson-Darling"
+            ],
+            "Anderson-Darling requires at least 7 observations": [
+                "Anderson-Darling requiere al menos 7 observaciones"
+            ],
+            "Anderson-Darling Test": [
+                "Prueba de Anderson-Darling"
+            ],
+            "Apply 1.5σ shift (industry convention)": [
+                "Aplicar desplazamiento de 1.5σ (convención industrial)"
+            ],
+            "At least 2 non-missing observations are required": [
+                "Se requieren al menos 2 observaciones no faltantes"
+            ],
+            "At least one specification limit (LSL or USL) must be provided": [
+                "Se debe proporcionar al menos un límite de especificación (LIE o LSE)"
+            ],
+            "Average Moving Range / Range (R̄ / d₂)": [
+                "Rango Móvil Promedio / Rango (R̄ / d₂)"
+            ],
+            "Below LSL (%)": [
+                "Por debajo del LIE (%)"
+            ],
+            "Capability Plot": [
+                "Gráfico de Capacidad"
+            ],
+            "Computes Defects Per Million Opportunities (DPMO), process yield, and the equivalent Sigma Level from either manual defect counts or a continuous variable with specification limits.": [
+                "Calcula los Defectos Por Millón de Oportunidades (DPMO), el rendimiento del proceso y el Nivel Sigma equivalente a partir de conteos manuales de defectos o de una variable continua con límites de especificación."
+            ],
+            "Computes process capability indices Cp, Cpk, Pp, and Ppk given a continuous measurement variable and specification limits.": [
+                "Calcula los índices de capacidad de proceso Cp, Cpk, Pp y Ppk a partir de una variable de medición continua y límites de especificación."
+            ],
+            "Cp": [
+                "Cp"
+            ],
+            "Cpk": [
+                "Cpk"
+            ],
+            "Defects": [
+                "Defectos"
+            ],
+            "Defects cannot exceed total opportunities": [
+                "Los defectos no pueden exceder el total de oportunidades"
+            ],
+            "Density": [
+                "Densidad"
+            ],
+            "DPMO": [
+                "DPMO"
+            ],
+            "DPMO & Sigma Level": [
+                "DPMO y Nivel Sigma"
+            ],
+            "DPMO & Sigma Level (Variable Data)": [
+                "DPMO y Nivel Sigma (Datos Variables)"
+            ],
+            "DPMO estimated parametrically using": [
+                "DPMO estimado paramétricamente usando"
+            ],
+            "Estimated σ is zero or negative — check your data": [
+                "El σ estimado es cero o negativo — verifique sus datos"
+            ],
+            "Input method": [
+                "Método de entrada"
+            ],
+            "Lean Six Sigma capability metrics for jamovi": [
+                "Métricas de capacidad Lean Seis Sigma para jamovi"
+            ],
+            "Lean Six Sigma Tools": [
+                "Herramientas Lean Seis Sigma"
+            ],
+            "LeanSixSigma": [
+                "LeanSixSigma"
+            ],
+            "Lower Spec Limit (LSL)": [
+                "Límite Inferior de Especificación (LIE)"
+            ],
+            "Lower Specification Limit (LSL)": [
+                "Límite Inferior de Especificación (LIE)"
+            ],
+            "LSL": [
+                "LIE"
+            ],
+            "LSL must be less than USL": [
+                "El LIE debe ser menor que el LSE"
+            ],
+            "Manual counts (defects / units / opportunities)": [
+                "Conteos manuales (defectos / unidades / oportunidades)"
+            ],
+            "Mean": [
+                "Media"
+            ],
+            "Measurement variable": [
+                "Variable de medición"
+            ],
+            "Need at least 2 non-missing observations": [
+                "Se necesitan al menos 2 observaciones no faltantes"
+            ],
+            "Normal Probability Plot": [
+                "Gráfico de Probabilidad Normal"
+            ],
+            "Normal Probability Plots": [
+                "Gráficos de Probabilidad Normal"
+            ],
+            "Not enough observations for the specified subgroup size": [
+                "No hay suficientes observaciones para el tamaño de subgrupo especificado"
+            ],
+            "Number of defects": [
+                "Número de defectos"
+            ],
+            "Number of units": [
+                "Número de unidades"
+            ],
+            "Opportunities / Unit": [
+                "Oportunidades / Unidad"
+            ],
+            "Opportunities per unit": [
+                "Oportunidades por unidad"
+            ],
+            "Overall σ (long-term, Pp-based)": [
+                "σ global (largo plazo, basado en Pp)"
+            ],
+            "overall σ (sd)": [
+                "σ global (desviación estándar)"
+            ],
+            "p-value": [
+                "valor p"
+            ],
+            "Pooled within-subgroup SD": [
+                "DE combinada dentro del subgrupo"
+            ],
+            "Pp": [
+                "Pp"
+            ],
+            "Ppk": [
+                "Ppk"
+            ],
+            "Process Capability": [
+                "Capacidad de Proceso"
+            ],
+            "Process Capability Indices": [
+                "Índices de Capacidad de Proceso"
+            ],
+            "Sample quantiles": [
+                "Cuantiles muestrales"
+            ],
+            "Show capability plot": [
+                "Mostrar gráfico de capacidad"
+            ],
+            "Show normal probability plot": [
+                "Mostrar gráfico de probabilidad normal"
+            ],
+            "Sigma Level": [
+                "Nivel Sigma"
+            ],
+            "Sigma level includes the 1.5σ industry shift": [
+                "El nivel sigma incluye el desplazamiento industrial de 1.5σ"
+            ],
+            "Subgroup / batch variable": [
+                "Variable de subgrupo / lote"
+            ],
+            "Subgroup size (n)": [
+                "Tamaño de subgrupo (n)"
+            ],
+            "subgroup size n": [
+                "tamaño de subgrupo n"
+            ],
+            "Tests whether a continuous variable follows a normal distribution using the Anderson-Darling statistic. Includes a normal probability (Q-Q) plot with confidence bands.": [
+                "Comprueba si una variable continua sigue una distribución normal utilizando el estadístico de Anderson-Darling. Incluye un gráfico de probabilidad normal (Q-Q) con bandas de confianza."
+            ],
+            "Theoretical quantiles": [
+                "Cuantiles teóricos"
+            ],
+            "Total Opportunities": [
+                "Oportunidades Totales"
+            ],
+            "Units": [
+                "Unidades"
+            ],
+            "Units × Opportunities must be greater than zero": [
+                "Unidades × Oportunidades debe ser mayor que cero"
+            ],
+            "Upper Spec Limit (USL)": [
+                "Límite Superior de Especificación (LSE)"
+            ],
+            "Upper Specification Limit (USL)": [
+                "Límite Superior de Especificación (LSE)"
+            ],
+            "USL": [
+                "LSE"
+            ],
+            "USL must be greater than LSL": [
+                "El LSE debe ser mayor que el LIE"
+            ],
+            "Variable": [
+                "Variable"
+            ],
+            "Variable data with specification limits": [
+                "Datos variables con límites de especificación"
+            ],
+            "Variables": [
+                "Variables"
+            ],
+            "within-subgroup σ (moving range)": [
+                "σ dentro del subgrupo (rango móvil)"
+            ],
+            "Within-subgroup σ (short-term, Cp-based)": [
+                "σ dentro del subgrupo (corto plazo, basado en Cp)"
+            ],
+            "x̄": [
+                "x̄"
+            ],
+            "Yield (%)": [
+                "Rendimiento (%)"
+            ],
+            "σ estimate": [
+                "Estimación de σ"
+            ],
+            "σ_overall": [
+                "σ_global"
+            ],
+            "σ_within": [
+                "σ_interno"
+            ],
+            "σ_within estimation": [
+                "Estimación de σ_interno"
+            ],
+            "σ_within via average moving range (MR̅/d₂)": [
+                "σ_interno mediante rango móvil promedio (MR̅/d₂)"
+            ],
+            "σ_within via average range (R̅/d₂)": [
+                "σ_interno mediante rango promedio (R̅/d₂)"
+            ],
+            "σ_within via pooled within-subgroup standard deviation": [
+                "σ_interno mediante desviación estándar combinada dentro del subgrupo"
+            ]
+        }
+    }
+}
