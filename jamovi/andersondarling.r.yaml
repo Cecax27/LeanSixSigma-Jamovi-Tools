@@ -1,0 +1,46 @@
+---
+name: andersondarling
+title: Anderson-Darling Normality Test
+jrs: '1.1'
+refs: ''
+
+items:
+    - name: results
+      title: Anderson-Darling Test
+      type: Table
+      rows: (vars)
+      columns:
+          - name: var
+            title: Variable
+            type: text
+
+          - name: n
+            title: N
+            type: integer
+
+          - name: statistic
+            title: A²
+            type: number
+            format: zto
+
+          - name: statistic_adj
+            title: A²*
+            type: number
+            format: zto
+
+          - name: p
+            title: p-value
+            type: number
+            format: zto,pvalue
+
+    - name: plots
+      title: Normal Probability Plots
+      type: Array
+      items: (vars)
+      template:
+          title: $key
+          type: Image
+          width: 450
+          height: 380
+          renderFun: .plot
+          visible: (showPlot)

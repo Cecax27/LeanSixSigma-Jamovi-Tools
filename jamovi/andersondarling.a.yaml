@@ -1,0 +1,29 @@
+---
+name: andersondarling
+title: Anderson-Darling Normality Test
+menuGroup: LeanSixSigma
+version: '1.0.0'
+jas: '1.2'
+
+description:
+    main: >
+        Tests whether a continuous variable follows a normal distribution
+        using the Anderson-Darling statistic. Includes a normal probability
+        (Q-Q) plot with confidence bands.
+
+options:
+    - name: data
+      type: Data
+
+    - name: vars
+      title: Variables
+      type: Variables
+      suggested:
+          - continuous
+      permitted:
+          - numeric
+
+    - name: showPlot
+      title: Show normal probability plot
+      type: Bool
+      default: true

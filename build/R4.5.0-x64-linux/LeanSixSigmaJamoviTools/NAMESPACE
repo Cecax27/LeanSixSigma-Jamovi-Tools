@@ -5,3 +5,6 @@ export(dpmoOptions)
 
 export(processcapabilityClass)
 export(processcapabilityOptions)
+
+export(andersondarlingClass)
+export(andersondarlingOptions)
