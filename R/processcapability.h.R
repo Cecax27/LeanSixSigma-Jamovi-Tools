@@ -10,6 +10,7 @@ processcapabilityOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
             lsl = 0,
             usl = 1,
             sigmaMethod = "movingRange",
+            subgroupSize = 1,
             subgroupVar = NULL,
             showPlot = TRUE, ...) {
 
@@ -41,6 +42,12 @@ processcapabilityOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
                     "movingRange",
                     "pooled"),
                 default="movingRange")
+            private$..subgroupSize <- jmvcore::OptionInteger$new(
+                "subgroupSize",
+                subgroupSize,
+                default=1,
+                min=1,
+                max=25)
             private$..subgroupVar <- jmvcore::OptionVariable$new(
                 "subgroupVar",
                 subgroupVar,
@@ -61,6 +68,7 @@ processcapabilityOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
             self$.addOption(private$..lsl)
             self$.addOption(private$..usl)
             self$.addOption(private$..sigmaMethod)
+            self$.addOption(private$..subgroupSize)
             self$.addOption(private$..subgroupVar)
             self$.addOption(private$..showPlot)
         }),
@@ -69,6 +77,7 @@ processcapabilityOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
         lsl = function() private$..lsl$value,
         usl = function() private$..usl$value,
         sigmaMethod = function() private$..sigmaMethod$value,
+        subgroupSize = function() private$..subgroupSize$value,
         subgroupVar = function() private$..subgroupVar$value,
         showPlot = function() private$..showPlot$value),
     private = list(
@@ -76,6 +85,7 @@ processcapabilityOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R
         ..lsl = NA,
         ..usl = NA,
         ..sigmaMethod = NA,
+        ..subgroupSize = NA,
         ..subgroupVar = NA,
         ..showPlot = NA)
 )
@@ -174,6 +184,7 @@ processcapabilityBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cl
 #' @param lsl .
 #' @param usl .
 #' @param sigmaMethod .
+#' @param subgroupSize .
 #' @param subgroupVar .
 #' @param showPlot .
 #' @return A results object containing:
@@ -195,6 +206,7 @@ processcapability <- function(
     lsl = 0,
     usl = 1,
     sigmaMethod = "movingRange",
+    subgroupSize = 1,
     subgroupVar = NULL,
     showPlot = TRUE) {
 
@@ -215,6 +227,7 @@ processcapability <- function(
         lsl = lsl,
         usl = usl,
         sigmaMethod = sigmaMethod,
+        subgroupSize = subgroupSize,
         subgroupVar = subgroupVar,
         showPlot = showPlot)
 

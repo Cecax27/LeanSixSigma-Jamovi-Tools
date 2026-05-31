@@ -32,6 +32,12 @@ children:
     children:
       - type: ComboBox
         name: sigmaMethod
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: subgroupSize
+        format: number
   - type: VariableSupplier
     persistentItems: false
     stretchFactor: 1

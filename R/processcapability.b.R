@@ -55,6 +55,24 @@ processcapabilityClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6C
                 ppk           = ppk
             ))
 
+            # Footnote describing σ_within method and subgroup size
+            method       <- self$options$sigmaMethod
+            subgroupSize <- self$options$subgroupSize
+            if (method == "movingRange") {
+                if (subgroupSize <= 1) {
+                    fn <- paste0("σ_within via average moving range (MR\u0305/d\u2082), ",
+                                 "d\u2082 = ", round(private$.d2(2), 3),
+                                 " (individual measurements, n=1)")
+                } else {
+                    fn <- paste0("σ_within via average range (R\u0305/d\u2082), ",
+                                 "subgroup size n = ", subgroupSize,
+                                 ", d\u2082 = ", round(private$.d2(subgroupSize), 3))
+                }
+            } else {
+                fn <- "σ_within via pooled within-subgroup standard deviation"
+            }
+            table$addFootnote(rowNo = 1, col = "sigma_within", note = fn)
+
             # Store data for plot
             image <- self$results$plot
             image$setState(list(x = x, x_bar = x_bar,
@@ -62,24 +80,53 @@ processcapabilityClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6C
                                 lsl = lsl, usl = usl))
         },
 
+        # d2 constants (ASTM STP 15D / Montgomery) for subgroup sizes n = 1..25
+        # Index i corresponds to subgroup size n = i+1 (n=2 -> d2[1]=1.128)
+        # For n=1 we use the moving range (consecutive pairs), so d2 for n=2.
+        .d2Table = c(
+            1.128, 1.693, 2.059, 2.326, 2.534,   # n=2..6
+            2.704, 2.847, 2.970, 3.078, 3.173,   # n=7..11
+            3.258, 3.336, 3.407, 3.472, 3.532,   # n=12..16
+            3.588, 3.640, 3.689, 3.735, 3.778,   # n=17..21
+            3.819, 3.858, 3.895, 3.931            # n=22..25 (placeholder for 26)
+        ),
+
+        .d2 = function(n) {
+            # n is the subgroup size; for moving range n=1 we treat as n=2 pairs
+            size <- max(2L, as.integer(n))
+            size <- min(size, 25L)
+            private$.d2Table[size - 1L]
+        },
+
         .sigmaWithin = function(x, data) {
-            method <- self$options$sigmaMethod
+            method       <- self$options$sigmaMethod
+            subgroupSize <- self$options$subgroupSize
 
             if (method == "movingRange") {
-                # Average moving range / d2 (d2 = 1.128 for n=2)
-                mr      <- abs(diff(x))
-                mr_bar  <- mean(mr)
-                d2      <- 1.128
-                return(mr_bar / d2)
+                if (subgroupSize <= 1) {
+                    # Individual measurements: average moving range of consecutive pairs
+                    mr     <- abs(diff(x))
+                    mr_bar <- mean(mr)
+                    d2     <- private$.d2(2)          # d2 for span-2 moving range
+                    return(mr_bar / d2)
+                } else {
+                    # Fixed subgroup size n > 1: split into subgroups, use average range
+                    n      <- subgroupSize
+                    k      <- floor(length(x) / n)    # number of complete subgroups
+                    if (k < 1)
+                        jmvcore::reject(.("Not enough observations for the specified subgroup size"))
+                    mat    <- matrix(x[seq_len(k * n)], nrow = n)
+                    ranges <- apply(mat, 2, function(col) diff(range(col)))
+                    r_bar  <- mean(ranges)
+                    d2     <- private$.d2(n)
+                    return(r_bar / d2)
+                }
             } else {
                 # Pooled within-subgroup SD
                 subgroupVar <- self$options$subgroupVar
                 if (is.null(subgroupVar)) {
-                    # Fall back to moving range if no subgroup column chosen
-                    mr     <- abs(diff(x))
-                    mr_bar <- mean(mr)
-                    d2     <- 1.128
-                    return(mr_bar / d2)
+                    # No subgroup column: fall back using subgroupSize
+                    return(private$.sigmaWithin_fallback(x, subgroupSize))
                 }
                 groups <- data[[subgroupVar]]
                 groups <- groups[!is.na(x)]
@@ -92,13 +139,23 @@ processcapabilityClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6C
                 total_ss <- sum(sapply(ss, `[[`, "ss"))
                 total_df <- sum(sapply(ss, `[[`, "df"))
                 if (total_df == 0) {
-                    # all subgroups size 1 — fall back
-                    mr     <- abs(diff(x_filt))
-                    mr_bar <- mean(mr)
-                    return(mr_bar / 1.128)
+                    return(private$.sigmaWithin_fallback(x, subgroupSize))
                 }
                 return(sqrt(total_ss / total_df))
             }
+        },
+
+        .sigmaWithin_fallback = function(x, subgroupSize) {
+            n  <- max(1L, as.integer(subgroupSize))
+            if (n <= 1) {
+                mr <- abs(diff(x))
+                return(mean(mr) / private$.d2(2))
+            }
+            k   <- floor(length(x) / n)
+            if (k < 1) return(sd(x))
+            mat <- matrix(x[seq_len(k * n)], nrow = n)
+            r_bar <- mean(apply(mat, 2, function(col) diff(range(col))))
+            r_bar / private$.d2(n)
         },
 
         .plot = function(image, ...) {

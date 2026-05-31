@@ -37,10 +37,17 @@ options:
       type: List
       options:
           - name: movingRange
-            title: Average Moving Range (MR̄ / d₂)
+            title: Average Moving Range / Range (R̄ / d₂)
           - name: pooled
             title: Pooled within-subgroup SD
       default: movingRange
+
+    - name: subgroupSize
+      title: Subgroup size (n)
+      type: Integer
+      default: 1
+      min: 1
+      max: 25
 
     - name: subgroupVar
       title: Subgroup / batch variable
