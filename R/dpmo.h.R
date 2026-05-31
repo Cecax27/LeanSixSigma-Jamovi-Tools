@@ -6,9 +6,14 @@ dpmoOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     inherit = jmvcore::Options,
     public = list(
         initialize = function(
+            inputMode = "manual",
             defects = 0,
             units = 1,
             opportunities = 1,
+            variable = NULL,
+            lsl = NULL,
+            usl = NULL,
+            sigmaType = "overall",
             shift = TRUE, ...) {
 
             super$initialize(
@@ -17,6 +22,13 @@ dpmoOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 requiresData=TRUE,
                 ...)
 
+            private$..inputMode <- jmvcore::OptionList$new(
+                "inputMode",
+                inputMode,
+                options=list(
+                    "manual",
+                    "variable"),
+                default="manual")
             private$..defects <- jmvcore::OptionInteger$new(
                 "defects",
                 defects,
@@ -32,25 +44,56 @@ dpmoOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 opportunities,
                 default=1,
                 min=1)
+            private$..variable <- jmvcore::OptionVariable$new(
+                "variable",
+                variable)
+            private$..lsl <- jmvcore::OptionNumber$new(
+                "lsl",
+                lsl)
+            private$..usl <- jmvcore::OptionNumber$new(
+                "usl",
+                usl)
+            private$..sigmaType <- jmvcore::OptionList$new(
+                "sigmaType",
+                sigmaType,
+                options=list(
+                    "overall",
+                    "within"),
+                default="overall")
             private$..shift <- jmvcore::OptionBool$new(
                 "shift",
                 shift,
                 default=TRUE)
 
+            self$.addOption(private$..inputMode)
             self$.addOption(private$..defects)
             self$.addOption(private$..units)
             self$.addOption(private$..opportunities)
+            self$.addOption(private$..variable)
+            self$.addOption(private$..lsl)
+            self$.addOption(private$..usl)
+            self$.addOption(private$..sigmaType)
             self$.addOption(private$..shift)
         }),
     active = list(
+        inputMode = function() private$..inputMode$value,
         defects = function() private$..defects$value,
         units = function() private$..units$value,
         opportunities = function() private$..opportunities$value,
+        variable = function() private$..variable$value,
+        lsl = function() private$..lsl$value,
+        usl = function() private$..usl$value,
+        sigmaType = function() private$..sigmaType$value,
         shift = function() private$..shift$value),
     private = list(
+        ..inputMode = NA,
         ..defects = NA,
         ..units = NA,
         ..opportunities = NA,
+        ..variable = NA,
+        ..lsl = NA,
+        ..usl = NA,
+        ..sigmaType = NA,
         ..shift = NA)
 )
 
@@ -58,7 +101,8 @@ dpmoResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "dpmoResults",
     inherit = jmvcore::Group,
     active = list(
-        summary = function() private$.items[["summary"]]),
+        summary = function() private$.items[["summary"]],
+        varSummary = function() private$.items[["varSummary"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -102,6 +146,62 @@ dpmoResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="sigma_level", 
                         `title`="Sigma Level", 
                         `type`="number", 
+                        `format`="zto"))))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="varSummary",
+                title="DPMO & Sigma Level (Variable Data)",
+                rows=1,
+                visible=FALSE,
+                columns=list(
+                    list(
+                        `name`="n", 
+                        `title`="N", 
+                        `type`="integer"),
+                    list(
+                        `name`="mean", 
+                        `title`="Mean", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="sigma", 
+                        `title`="\u03C3", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="lsl", 
+                        `title`="LSL", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="usl", 
+                        `title`="USL", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="pct_below_lsl", 
+                        `title`="Below LSL (%)", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="pct_above_usl", 
+                        `title`="Above USL (%)", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="dpmo", 
+                        `title`="DPMO", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="yield", 
+                        `title`="Yield (%)", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="sigma_level", 
+                        `title`="Sigma Level", 
+                        `type`="number", 
                         `format`="zto"))))}))
 
 dpmoBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -128,16 +228,23 @@ dpmoBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' DPMO & Sigma Level
 #'
 #' Computes Defects Per Million Opportunities (DPMO), process yield, and the 
-#' equivalent Sigma Level.
+#' equivalent Sigma Level from either manual defect counts or a continuous 
+#' variable with specification limits.
 #' 
 #' @param data .
+#' @param inputMode .
 #' @param defects .
 #' @param units .
 #' @param opportunities .
+#' @param variable .
+#' @param lsl .
+#' @param usl .
+#' @param sigmaType .
 #' @param shift .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$summary} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$varSummary} \tab \tab \tab \tab \tab a table \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
@@ -149,23 +256,35 @@ dpmoBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @export
 dpmo <- function(
     data,
+    inputMode = "manual",
     defects = 0,
     units = 1,
     opportunities = 1,
+    variable,
+    lsl,
+    usl,
+    sigmaType = "overall",
     shift = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("dpmo requires jmvcore to be installed (restart may be required)")
 
+    if ( ! missing(variable)) variable <- jmvcore::resolveQuo(jmvcore::enquo(variable))
     if (missing(data))
         data <- jmvcore::marshalData(
-            parent.frame())
+            parent.frame(),
+            `if`( ! missing(variable), variable, NULL))
 
 
     options <- dpmoOptions$new(
+        inputMode = inputMode,
         defects = defects,
         units = units,
         opportunities = opportunities,
+        variable = variable,
+        lsl = lsl,
+        usl = usl,
+        sigmaType = sigmaType,
         shift = shift)
 
     analysis <- dpmoClass$new(

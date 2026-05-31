@@ -8,12 +8,25 @@ jas: '1.2'
 description:
     main: >
         Computes Defects Per Million Opportunities (DPMO), process yield,
-        and the equivalent Sigma Level.
+        and the equivalent Sigma Level from either manual defect counts or
+        a continuous variable with specification limits.
 
 options:
     - name: data
       type: Data
 
+    # ── Input mode ──────────────────────────────────────────────────────────
+    - name: inputMode
+      title: Input method
+      type: List
+      options:
+        - name: manual
+          title: Manual counts (defects / units / opportunities)
+        - name: variable
+          title: Variable data with specification limits
+      default: manual
+
+    # ── Manual mode inputs ───────────────────────────────────────────────────
     - name: defects
       title: Number of defects
       type: Integer
@@ -32,6 +45,30 @@ options:
       default: 1
       min: 1
 
+    # ── Variable mode inputs ─────────────────────────────────────────────────
+    - name: variable
+      title: Measurement variable
+      type: Variable
+
+    - name: lsl
+      title: Lower Specification Limit (LSL)
+      type: Number
+
+    - name: usl
+      title: Upper Specification Limit (USL)
+      type: Number
+
+    - name: sigmaType
+      title: σ estimate
+      type: List
+      options:
+        - name: overall
+          title: Overall σ (long-term, Pp-based)
+        - name: within
+          title: Within-subgroup σ (short-term, Cp-based)
+      default: overall
+
+    # ── Shared ───────────────────────────────────────────────────────────────
     - name: shift
       title: Apply 1.5σ shift (industry convention)
       type: Bool

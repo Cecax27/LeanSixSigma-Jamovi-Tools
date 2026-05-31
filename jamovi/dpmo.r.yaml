@@ -40,3 +40,58 @@ items:
             title: Sigma Level
             type: number
             format: zto
+
+    - name: varSummary
+      title: DPMO & Sigma Level (Variable Data)
+      type: Table
+      rows: 1
+      visible: false
+      columns:
+          - name: n
+            title: N
+            type: integer
+
+          - name: mean
+            title: Mean
+            type: number
+            format: zto
+
+          - name: sigma
+            title: σ
+            type: number
+            format: zto
+
+          - name: lsl
+            title: LSL
+            type: number
+            format: zto
+
+          - name: usl
+            title: USL
+            type: number
+            format: zto
+
+          - name: pct_below_lsl
+            title: Below LSL (%)
+            type: number
+            format: zto
+
+          - name: pct_above_usl
+            title: Above USL (%)
+            type: number
+            format: zto
+
+          - name: dpmo
+            title: DPMO
+            type: number
+            format: zto
+
+          - name: yield
+            title: Yield (%)
+            type: number
+            format: zto
+
+          - name: sigma_level
+            title: Sigma Level
+            type: number
+            format: zto

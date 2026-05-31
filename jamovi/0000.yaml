@@ -18,7 +18,8 @@ analyses:
     menuTitle: DPMO & Sigma Level
     description: >
       Computes Defects Per Million Opportunities (DPMO), process yield, and the
-      equivalent Sigma Level.
+      equivalent Sigma Level from either manual defect counts or a continuous
+      variable with specification limits.
   - title: Process Capability
     name: processcapability
     ns: LeanSixSigmaJamoviTools
